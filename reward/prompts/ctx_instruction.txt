@@ -1,0 +1,6 @@
+Grade the CONTEXT-INSTRUCTION dimension from 0 to 10.
+
+Judge whether the instruction/reasoning is well-grounded in the observed context and likely to advance diagnosis or repair.
+
+Return JSON only:
+{"score": <0-10>, "reason": "brief justification"}

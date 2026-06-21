@@ -1,0 +1,11 @@
+weights:
+  format: 0.10
+  summary: 0.15
+  action: 0.10
+  ctx_instruction: 0.30
+  ctx_namespace: 0.30
+  confidence: 0.05
+
+parse_fail_penalty: 0.09
+
+judge_model: qwen3

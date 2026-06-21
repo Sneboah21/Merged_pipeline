@@ -1,0 +1,6 @@
+Grade the CONFIDENCE dimension from 0 to 10.
+
+Judge whether the confidence level is calibrated to the amount and quality of evidence in the trajectory.
+
+Return JSON only:
+{"score": <0-10>, "reason": "brief justification"}

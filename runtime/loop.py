@@ -112,6 +112,7 @@ class AOIRuntimeLoop:
                     "confidence": decision.confidence,
                     "instruction": decision.instruction,
                 }
+                self._submit(task, trajectory.submission)
                 trajectory.outcome = self._verify(task)
                 return trajectory
 
@@ -169,6 +170,7 @@ class AOIRuntimeLoop:
             "confidence": 0.0,
             "instruction": "submit(timeout)",
         }
+        self._submit(task, trajectory.submission)
         trajectory.outcome = self._verify(task)
         return trajectory
 
@@ -206,6 +208,17 @@ class AOIRuntimeLoop:
         if not namespace:
             return None
         return self.env.health(namespace)
+
+    def _submit(self, task: dict[str, Any], submission: dict[str, Any]) -> dict[str, Any] | None:
+        if not hasattr(self.env, "submit"):
+            return None
+
+        payload = {
+            "problem_id": str(task.get("problem_id") or task.get("task_id") or "unknown"),
+            "task_id": str(task.get("task_id") or task.get("problem_id") or "unknown"),
+            **submission,
+        }
+        return self.env.submit(payload)
 
 
 def run(
